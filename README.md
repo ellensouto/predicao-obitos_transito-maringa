@@ -1,4 +1,5 @@
-# Forecasting de Sinistros de Trânsito em Maringá-PREste projeto aplica técnicas avançadas de análise de Séries Temporais para modelar e prever a ocorrência de óbitos no trânsito na cidade de Maringá, Paraná. O estudo compara abordagens clássicas (ARIMA vs. Suavização Exponencial) e valida os resultados com dados inéditos de 2025.
+# Forecasting de Sinistros de Trânsito em Maringá-PR
+Este projeto aplica técnicas avançadas de análise de Séries Temporais para modelar e prever a ocorrência de óbitos no trânsito na cidade de Maringá, Paraná. O estudo compara abordagens clássicas (ARIMA vs. Suavização Exponencial) e valida os resultados com dados inéditos de 2025.
 
 ---
 
