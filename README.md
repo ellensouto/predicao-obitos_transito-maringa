@@ -1,69 +1,3 @@
-# Forecasting de Sinistros de Trânsito em Maringá-PR
-Este projeto aplica técnicas avançadas de análise de Séries Temporais para modelar e prever a ocorrência de óbitos no trânsito na cidade de Maringá, Paraná. O estudo compara abordagens clássicas (ARIMA vs. Suavização Exponencial) e valida os resultados com dados inéditos de 2025.
-
----
-
-## 1. Problema de NegócioOs acidentes de trânsito (sinistros) representam um desafio de saúde pública e planejamento urbano. A alta variabilidade mensal dos óbitos dificulta a alocação de recursos e campanhas de prevenção.
-**O objetivo deste projeto é construir um modelo preditivo capaz de estimar o risco médio e o número de fatalidades futuras**, permitindo diferenciar o que é uma tendência real do que é apenas oscilação aleatória (ruído).
-
-## 2. Contexto: A base de dados consiste no registro mensal de mortes no trânsito em Maringá. A análise visual preliminar identificou dois regimes distintos:
-
-1. **2009 a 2015:** Uma tendência clara de decrescimento.
-2. **2015 ao Presente:** Um período de estabilidade com variância homogênea.
-
-*Figura 1: Série histórica de fatalidades.*
-
-## 3. Premissas da Análise: Para garantir a robustez estatística, assumimos e validamos as seguintes premissas:
-
-* **Estacionariedade:** O teste *Augmented Dickey-Fuller (ADF)* retornou p < 0.05, indicando que a série é estatisticamente estacionária (média e variância constantes no tempo).
-* **Independência Temporal:** As funções de Autocorrelação (FAC/FACP) apresentaram decaimento instantâneo, sugerindo um comportamento próximo ao Ruído Branco (*White Noise*).
-* **Normalidade (Pós-transformação):** Inicialmente, os resíduos não eram normais. Foi necessário aplicar uma transformação para estabilizar a variância.
-
-## 4. Estratégia da Solução: A abordagem seguiu a metodologia **Box-Jenkins**, compreendendo:
-
-1. **Análise Exploratória:** Decomposição da série e testes de raiz unitária.
-2. **Modelagem:** Teste de modelos candidatos.
-* *Auto ARIMA* sugeriu um **ARIMA(0,1,1)**.
-* *Suavização Exponencial Simples (SES)*.
-
-
-3. **Refinamento:** Aplicação da **Transformação de Box-Cox** (\lambda \approx 0.183) para corrigir a não-normalidade e heterocedasticidade dos resíduos.
-4. **Avaliação:** Comparação de métricas (RMSE, MAE) e validação cruzada (*Rolling Forecast*).
-5. **Teste de Fogo:** Validação com dados reais de Janeiro a Novembro de 2025 (dados não vistos no treino).
-
-## 5. Insights da Análise*
-**Aleatoriedade Dominante:** A análise de correlação mostrou que o passado imediato tem pouca influência no futuro. Isso indica que os sinistros em Maringá possuem uma forte componente estocástica (fator humano imprevisível).
-* **ARIMA vs. SES:** O algoritmo sugeriu um termo de Média Móvel (MA) de \theta_1 \approx -0.92. Na prática, isso corrige o erro do passo anterior de forma muito similar à Suavização Exponencial.
-* **Diagnóstico de Resíduos:** Após a transformação Box-Cox, os testes de Shapiro-Wilk e Jarque-Bera confirmaram que os resíduos se comportam como **Ruído Branco Gaussiano**, validando os intervalos de confiança do modelo.
-
-## 6. Resultados
-O modelo de **Suavização Exponencial Simples (SES)** foi o vencedor, superando o ARIMA pelo **Princípio da Parcimônia** (métricas similares, menor complexidade).
-
-### Comparativo de Performance (Dados de Teste)| Modelo | RMSE | MAE |
-| --- | --- | --- |
-| ARIMA(0,1,1) | 1.9137 | 1.6856 |
-| **SES (Campeão)** | **1.9118** | **1.6839** |
-
-### A "Batalha Final": SES vs. Random Walk (Dados Reais de 2025)
-Ao confrontar o modelo com dados de 2025, o SES provou ser superior ao modelo ingênuo (*Random Walk*).
-
-* **Random Walk:** Reage de forma "nervosa" aos picos, errando a previsão seguinte.
-* **SES:** Suaviza os eventos extremos, tratando-os corretamente como ruído e mantendo a estimativa do risco médio.
-
-*Figura: Previsão com intervalos de confiança de 95% (ajustados por viés).*
-
-**Conclusão:** O modelo final é robusto para estimar o patamar de risco da cidade, não sendo enganado por flutuações mensais aleatórias.
-
-## 7. Próximos PassosPara evoluir este projeto e capturar dinâmicas de longo prazo, o próximo ciclo de desenvolvimento focará em:
-
-* [ ] **Adicionar Drift:** Implementar um termo de *drift* (deriva) no modelo para verificar e capturar tendências sutis de longo prazo (crescimento ou decrescimento secular) que a média fixa pode não estar detectando.
-* [ ] **Variáveis Exógenas:** Testar a inclusão de variáveis como precipitação pluviométrica ou frota de veículos (SARIMAX).
-
-**Autor:** [Ellen Souto]
-*Seminário de Séries Temporais e Aprendizado Dinâmico*
-
-
----
 # Traffic Fatality Forecasting in Maringá-PR (Brazil)
 This project applies advanced Time Series Analysis techniques to model and forecast traffic fatalities in the city of Maringá, Paraná (Brazil). The study compares classical approaches (ARIMA vs. Exponential Smoothing) and validates the results using unseen real-world data from 2025.
 
@@ -138,3 +72,70 @@ To evolve this project and capture long-term dynamics, the next development cycl
 
 **Author:** [Ellen Souto]
 *Tme Series and Dynamic Learning Seminar*
+
+
+
+---
+# Forecasting de Sinistros de Trânsito em Maringá-PR
+Este projeto aplica técnicas avançadas de análise de Séries Temporais para modelar e prever a ocorrência de óbitos no trânsito na cidade de Maringá, Paraná. O estudo compara abordagens clássicas (ARIMA vs. Suavização Exponencial) e valida os resultados com dados inéditos de 2025.
+
+---
+
+## 1. Problema de NegócioOs acidentes de trânsito (sinistros) representam um desafio de saúde pública e planejamento urbano. A alta variabilidade mensal dos óbitos dificulta a alocação de recursos e campanhas de prevenção.
+**O objetivo deste projeto é construir um modelo preditivo capaz de estimar o risco médio e o número de fatalidades futuras**, permitindo diferenciar o que é uma tendência real do que é apenas oscilação aleatória (ruído).
+
+## 2. Contexto: A base de dados consiste no registro mensal de mortes no trânsito em Maringá. A análise visual preliminar identificou dois regimes distintos:
+
+1. **2009 a 2015:** Uma tendência clara de decrescimento.
+2. **2015 ao Presente:** Um período de estabilidade com variância homogênea.
+
+*Figura 1: Série histórica de fatalidades.*
+
+## 3. Premissas da Análise: Para garantir a robustez estatística, assumimos e validamos as seguintes premissas:
+
+* **Estacionariedade:** O teste *Augmented Dickey-Fuller (ADF)* retornou p < 0.05, indicando que a série é estatisticamente estacionária (média e variância constantes no tempo).
+* **Independência Temporal:** As funções de Autocorrelação (FAC/FACP) apresentaram decaimento instantâneo, sugerindo um comportamento próximo ao Ruído Branco (*White Noise*).
+* **Normalidade (Pós-transformação):** Inicialmente, os resíduos não eram normais. Foi necessário aplicar uma transformação para estabilizar a variância.
+
+## 4. Estratégia da Solução: A abordagem seguiu a metodologia **Box-Jenkins**, compreendendo:
+
+1. **Análise Exploratória:** Decomposição da série e testes de raiz unitária.
+2. **Modelagem:** Teste de modelos candidatos.
+* *Auto ARIMA* sugeriu um **ARIMA(0,1,1)**.
+* *Suavização Exponencial Simples (SES)*.
+
+
+3. **Refinamento:** Aplicação da **Transformação de Box-Cox** (\lambda \approx 0.183) para corrigir a não-normalidade e heterocedasticidade dos resíduos.
+4. **Avaliação:** Comparação de métricas (RMSE, MAE) e validação cruzada (*Rolling Forecast*).
+5. **Teste de Fogo:** Validação com dados reais de Janeiro a Novembro de 2025 (dados não vistos no treino).
+
+## 5. Insights da Análise*
+**Aleatoriedade Dominante:** A análise de correlação mostrou que o passado imediato tem pouca influência no futuro. Isso indica que os sinistros em Maringá possuem uma forte componente estocástica (fator humano imprevisível).
+* **ARIMA vs. SES:** O algoritmo sugeriu um termo de Média Móvel (MA) de \theta_1 \approx -0.92. Na prática, isso corrige o erro do passo anterior de forma muito similar à Suavização Exponencial.
+* **Diagnóstico de Resíduos:** Após a transformação Box-Cox, os testes de Shapiro-Wilk e Jarque-Bera confirmaram que os resíduos se comportam como **Ruído Branco Gaussiano**, validando os intervalos de confiança do modelo.
+
+## 6. Resultados
+O modelo de **Suavização Exponencial Simples (SES)** foi o vencedor, superando o ARIMA pelo **Princípio da Parcimônia** (métricas similares, menor complexidade).
+
+### Comparativo de Performance (Dados de Teste)| Modelo | RMSE | MAE |
+| --- | --- | --- |
+| ARIMA(0,1,1) | 1.9137 | 1.6856 |
+| **SES (Campeão)** | **1.9118** | **1.6839** |
+
+### A "Batalha Final": SES vs. Random Walk (Dados Reais de 2025)
+Ao confrontar o modelo com dados de 2025, o SES provou ser superior ao modelo ingênuo (*Random Walk*).
+
+* **Random Walk:** Reage de forma "nervosa" aos picos, errando a previsão seguinte.
+* **SES:** Suaviza os eventos extremos, tratando-os corretamente como ruído e mantendo a estimativa do risco médio.
+
+*Figura: Previsão com intervalos de confiança de 95% (ajustados por viés).*
+
+**Conclusão:** O modelo final é robusto para estimar o patamar de risco da cidade, não sendo enganado por flutuações mensais aleatórias.
+
+## 7. Próximos PassosPara evoluir este projeto e capturar dinâmicas de longo prazo, o próximo ciclo de desenvolvimento focará em:
+
+* [ ] **Adicionar Drift:** Implementar um termo de *drift* (deriva) no modelo para verificar e capturar tendências sutis de longo prazo (crescimento ou decrescimento secular) que a média fixa pode não estar detectando.
+* [ ] **Variáveis Exógenas:** Testar a inclusão de variáveis como precipitação pluviométrica ou frota de veículos (SARIMAX).
+
+**Autor:** [Ellen Souto]
+*Seminário de Séries Temporais e Aprendizado Dinâmico*
